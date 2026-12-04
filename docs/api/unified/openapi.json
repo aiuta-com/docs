@@ -1811,6 +1811,17 @@
             ],
             "description": "Specifies whether the operation should be processed online (real-time) or offline (batch).",
             "default": "online"
+          },
+          "try_on_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TryOnType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Virtual Try-On type: `flash` or `ultra_fidelity`. If omitted, `flash` is used. Choosing it is not available for every account setup; where it is not, a request that sets it is rejected."
           }
         },
         "type": "object",
@@ -2761,7 +2772,13 @@
           "try_on": {
             "type": "boolean",
             "title": "Try On",
-            "description": "Enables or disables Virtual Try-On for this SKU. Preparation progress is exposed via `SkuCapabilitiesReadiness.try_on`.",
+            "description": "Enables or disables Flash Virtual Try-On for this SKU. Preparation progress is exposed via `SkuCapabilitiesReadiness.try_on`.",
+            "default": false
+          },
+          "try_on_ultra_fidelity": {
+            "type": "boolean",
+            "title": "Try On Ultra Fidelity",
+            "description": "Enables or disables Ultra Fidelity Virtual Try-On for this SKU. Preparation progress is exposed via `SkuCapabilitiesReadiness.try_on_ultra_fidelity`.",
             "default": false
           },
           "outfit_recommendations": {
@@ -2802,7 +2819,13 @@
           "try_on": {
             "type": "boolean",
             "title": "Try On",
-            "description": "Enables or disables Virtual Try-On for this SKU. Preparation progress is exposed via `SkuCapabilitiesReadiness.try_on`.",
+            "description": "Enables or disables Flash Virtual Try-On for this SKU. Preparation progress is exposed via `SkuCapabilitiesReadiness.try_on`.",
+            "default": false
+          },
+          "try_on_ultra_fidelity": {
+            "type": "boolean",
+            "title": "Try On Ultra Fidelity",
+            "description": "Enables or disables Ultra Fidelity Virtual Try-On for this SKU. Preparation progress is exposed via `SkuCapabilitiesReadiness.try_on_ultra_fidelity`.",
             "default": false
           },
           "outfit_recommendations": {
@@ -2846,7 +2869,15 @@
                 "$ref": "#/components/schemas/SkuCapabilityReadiness"
               }
             ],
-            "description": "Preparation status of Virtual Try-On for this SKU."
+            "description": "Preparation status of Flash Virtual Try-On for this SKU."
+          },
+          "try_on_ultra_fidelity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SkuCapabilityReadiness"
+              }
+            ],
+            "description": "Preparation status of Ultra Fidelity Virtual Try-On for this SKU."
           },
           "outfit_recommendations": {
             "allOf": [
@@ -2884,6 +2915,7 @@
         "type": "object",
         "required": [
           "try_on",
+          "try_on_ultra_fidelity",
           "outfit_recommendations",
           "size_and_fit"
         ],
@@ -3018,7 +3050,7 @@
           "capabilities_readiness"
         ],
         "title": "SkuItem",
-        "description": "A SKU item registered in the platform.\nContains structured product information, enabled features (capabilities), and readiness status for each capability.\nUpdating SKU data or capabilities may trigger invalidation and re-processing of dependent features\n(so readiness status may change).\n\nOperations can only be requested when the corresponding capability has status `ready`:\n- Virtual Try-On requires `capabilities_readiness.try_on.status == \"ready\"`.\n- Outfit Recommendations requires `capabilities_readiness.outfit_recommendations.status == \"ready\"`.\n- Product Images require the readiness status to be `\"ready\"` for the specific requested image variant."
+        "description": "A SKU item registered in the platform.\nContains structured product information, enabled features (capabilities), and readiness status for each capability.\nUpdating SKU data or capabilities may trigger invalidation and re-processing of dependent features\n(so readiness status may change).\n\nOperations can only be requested when the corresponding capability has status `ready`:\n- Flash Virtual Try-On requires `capabilities_readiness.try_on.status == \"ready\"`.\n- Ultra Fidelity Virtual Try-On requires `capabilities_readiness.try_on_ultra_fidelity.status == \"ready\"`.\n- Outfit Recommendations requires `capabilities_readiness.outfit_recommendations.status == \"ready\"`.\n- Product Images require the readiness status to be `\"ready\"` for the specific requested image variant."
       },
       "SkuItemsListResponse": {
         "properties": {
@@ -3316,6 +3348,17 @@
             "title": "Sku Ids",
             "description": "List of SKU IDs. Either 'sku_id' or 'sku_ids' must be specified. This field must be used for outfit's try-on with multiple SKU items. It also can be used for a single-item try-on (you can specified just one item here). From 1 to 6 items are allowed at the moment."
           },
+          "try_on_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TryOnType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Virtual Try-On type: `flash` (capability `try_on`) or `ultra_fidelity` (capability `try_on_ultra_fidelity`). If omitted, the type enabled for all the requested SKU items is used; it must be specified when both types are enabled for them. The chosen type must be ready for every requested SKU item."
+          },
           "operation_priority": {
             "allOf": [
               {
@@ -3425,6 +3468,15 @@
         },
         "type": "array",
         "title": "TryOnModels"
+      },
+      "TryOnType": {
+        "type": "string",
+        "enum": [
+          "flash",
+          "ultra_fidelity"
+        ],
+        "title": "TryOnType",
+        "description": "Virtual Try-On type.\n\n- `flash`: Flash Virtual Try-On.\n- `ultra_fidelity`: Ultra Fidelity Virtual Try-On."
       },
       "ValidationError": {
         "properties": {
