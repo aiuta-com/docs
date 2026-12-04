@@ -970,6 +970,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CreateOperationResponse"
+                },
+                "example": {
+                  "operation_id": "flatlay_op-2d77fc78-06ef-434a-a016-03d819249605"
                 }
               }
             }
@@ -1168,6 +1171,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CreateOperationResponse"
+                },
+                "example": {
+                  "operation_id": "on_figure_op-f674a70f-29a9-4591-9d09-0ed644443a00"
                 }
               }
             }
@@ -1346,6 +1352,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CreateOperationResponse"
+                },
+                "example": {
+                  "operation_id": "gen_look_op-3161fe69-f411-4204-8e7e-0cda1d7be3e4"
                 }
               }
             }
@@ -1449,6 +1458,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CreateOperationResponse"
+                },
+                "example": {
+                  "operation_id": "ah_tryon_op-fbd769e4-a496-4cc6-b1b5-b1a93e297ac9"
                 }
               }
             }
@@ -1986,12 +1998,7 @@
           "operation_id"
         ],
         "title": "CreateOperationResponse",
-        "description": "Response returned after successfully creating an operation.",
-        "examples": [
-          {
-            "operation_id": "flatlay_op-2d77fc78-06ef-434a-a016-03d819249605"
-          }
-        ]
+        "description": "Response returned after successfully creating an operation."
       },
       "CreateSkuItemRequest": {
         "properties": {
