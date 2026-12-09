@@ -1809,7 +1809,7 @@
                 "$ref": "#/components/schemas/OperationPriority"
               }
             ],
-            "description": "Specifies whether the operation should be processed online (real-time) or offline (batch).",
+            "description": "Specifies whether the operation should be processed online (real-time), burst_safe (real-time, bursts are queued and paced automatically) or offline (batch).",
             "default": "online"
           },
           "try_on_type": {
@@ -2137,7 +2137,7 @@
                 "$ref": "#/components/schemas/OperationPriority"
               }
             ],
-            "description": "Specifies whether the operation should be processed online (real-time with automatic QA) or offline (batch with manual QA).",
+            "description": "Specifies whether the operation should be processed online (real-time with automatic QA), burst_safe (real-time with automatic QA, bursts are queued and paced automatically) or offline (batch with manual QA).",
             "default": "online"
           },
           "qa_mode": {
@@ -2296,7 +2296,7 @@
                 "$ref": "#/components/schemas/OperationPriority"
               }
             ],
-            "description": "Specifies whether the operation should be processed online (real-time with automatic QA) or offline (batch with manual QA).",
+            "description": "Specifies whether the operation should be processed online (real-time with automatic QA), burst_safe (real-time with automatic QA, bursts are queued and paced automatically) or offline (batch with manual QA).",
             "default": "online"
           },
           "qa_mode": {
@@ -2675,10 +2675,11 @@
         "type": "string",
         "enum": [
           "online",
+          "burst_safe",
           "offline"
         ],
         "title": "OperationPriority",
-        "description": "Defines the operation scheduling priority.\n\nPriority controls how the operation is scheduled and how fast it is processed.\n\n- `online`: processed as quickly as possible for real-time, user-facing requests.\n- `offline`: processed with lower priority, suited for batch and background\n  processing where latency is not critical.\n\nNote: `QaMode.human` requires `offline` priority, since human review takes\nsignificantly longer than automatic processing. Requests combining `online`\npriority with human QA are rejected."
+        "description": "Defines the operation scheduling priority.\n\nPriority controls how the operation is scheduled and how fast it is processed.\n\n- `online`: processed as quickly as possible for real-time, user-facing requests.\n- `burst_safe`: processed as quickly as possible, and safe for bursts. Use it when\n  many requests may arrive at once and you do not pace them on your side:\n  instead of being throttled, a burst is queued and paced automatically, so\n  processing time grows with the size of the burst.\n- `offline`: processed with lower priority, suited for batch and background\n  processing where latency is not critical.\n\nNote: `QaMode.human` requires `offline` priority, since human review takes\nsignificantly longer than automatic processing. Requests combining `online`\nor `burst_safe` priority with human QA are rejected."
       },
       "OperationStatus": {
         "type": "string",
@@ -3365,7 +3366,7 @@
                 "$ref": "#/components/schemas/OperationPriority"
               }
             ],
-            "description": "Specifies whether the operation should be processed online (real-time) or offline (batch).",
+            "description": "Specifies whether the operation should be processed online (real-time), burst_safe (real-time, bursts are queued and paced automatically) or offline (batch).",
             "default": "online"
           },
           "generated_images_ttl_seconds": {
