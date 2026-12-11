@@ -1586,9 +1586,9 @@
                     "category": "woman",
                     "models": [
                       {
-                        "id": "model_woman_00",
+                        "id": "model_woman_full_akemi",
                         "owner_type": "aiuta",
-                        "url": "https://storage.googleapis.com/aiuta_prod_external_api_images/models/woman_00.png"
+                        "url": "https://storage.googleapis.com/aiuta_prod_external_api_images/models/woman_full_akemi.webp"
                       }
                     ]
                   },
@@ -1596,9 +1596,9 @@
                     "category": "man",
                     "models": [
                       {
-                        "id": "model_man_00",
+                        "id": "model_man_full_alex",
                         "owner_type": "aiuta",
-                        "url": "https://storage.googleapis.com/aiuta_prod_external_api_images/models/man_00.png"
+                        "url": "https://storage.googleapis.com/aiuta_prod_external_api_images/models/man_full_alex.webp"
                       }
                     ]
                   }
@@ -1671,21 +1671,21 @@
                 },
                 "example": [
                   {
-                    "id": "model_woman_00",
+                    "id": "model_woman_full_akemi",
                     "owner_type": "aiuta",
-                    "url": "https://storage.googleapis.com/aiuta_prod_external_api_images/models/woman_00.png",
+                    "url": "https://storage.googleapis.com/aiuta_prod_external_api_images/models/woman_full_akemi.webp",
                     "tags": {
                       "gender": "female",
-                      "view": "full_front"
+                      "view": "full-height"
                     }
                   },
                   {
-                    "id": "model_man_00",
+                    "id": "model_man_full_alex",
                     "owner_type": "aiuta",
-                    "url": "https://storage.googleapis.com/aiuta_prod_external_api_images/models/man_00.png",
+                    "url": "https://storage.googleapis.com/aiuta_prod_external_api_images/models/man_full_alex.webp",
                     "tags": {
                       "gender": "male",
-                      "view": "full_front"
+                      "view": "full-height"
                     }
                   }
                 ]
