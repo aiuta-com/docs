@@ -1332,7 +1332,7 @@
         "tags": [
           "try_on"
         ],
-        "summary": "Make operations for try-on with particular SKU item(s) (SKU try-on).",
+        "summary": "Make operations for try-on with particular SKU item(s) or inline product(s).",
         "description": "Async handler for SKU try-on. Return the generation operation ID.",
         "operationId": "create_sku_try_on_operation_sku_try_on_operations_post",
         "requestBody": {
@@ -1411,112 +1411,6 @@
                     }
                   ],
                   "title": "Response Get Sku Try On Operation Sku Try On Operations  Operation Id  Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "x-api-key": []
-          }
-        ]
-      }
-    },
-    "/ad_hoc_try_on_operations": {
-      "post": {
-        "tags": [
-          "try_on"
-        ],
-        "summary": "Make an operation for try-on with ad-hoc product(s).",
-        "description": "Async handler for ad-hoc try-on: the products are described inline and do not have to be registered as SKU items beforehand. Returns an object containing `operation_id`, which can be used to track progress and retrieve results (see `/ad_hoc_try_on_operations/{operation_id}`).",
-        "operationId": "create_ad_hoc_try_on_operation_ad_hoc_try_on_operations_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AdHocTryOnRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CreateOperationResponse"
-                },
-                "example": {
-                  "operation_id": "ah_tryon_op-fbd769e4-a496-4cc6-b1b5-b1a93e297ac9"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "x-api-key": []
-          }
-        ]
-      }
-    },
-    "/ad_hoc_try_on_operations/{operation_id}": {
-      "get": {
-        "tags": [
-          "try_on"
-        ],
-        "summary": "Retrieve ad-hoc try-on operation result.",
-        "description": "Returns the details and result of a previously submitted ad-hoc try-on operation.",
-        "operationId": "get_ad_hoc_try_on_operation_ad_hoc_try_on_operations__operation_id__get",
-        "parameters": [
-          {
-            "name": "operation_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Operation Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/AdHocTryOnOperation"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "title": "Response Get Ad Hoc Try On Operation Ad Hoc Try On Operations  Operation Id  Get"
                 }
               }
             }
@@ -1728,109 +1622,6 @@
         ],
         "title": "AbortReason",
         "description": "Reasons why an operation may be aborted.\n\nSome checks can be configured per client. Please contact the Aiuta team for details.\n\n- `NO_PEOPLE_DETECTED`: No person was found in the input image.\n- `TOO_MANY_PEOPLE_DETECTED`: Too many people were found in the input image.\n- `CHILD_DETECTED`: A minor was detected in the input image.\n- `INSUFFICIENT_TARGET_AREA`: The body area required for this garment is not visible enough in the input image.\n- `INTERNAL_RESTRICTION`: The generated result cannot be returned due to internal restrictions.\n- `REJECTED_ON_QA`: The generated result was rejected during quality assurance."
-      },
-      "AdHocTryOnOperation": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id",
-            "description": "Operation's ID"
-          },
-          "status": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/OperationStatus"
-              }
-            ],
-            "description": "Current status of the operation"
-          },
-          "error": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Error",
-            "description": "Error details if the operation was failed. None means that there were no errors."
-          },
-          "abort_reason": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AbortReason"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Abort reason for operation aborted"
-          },
-          "generated_images": {
-            "items": {
-              "$ref": "#/components/schemas/AiutaImage"
-            },
-            "type": "array",
-            "title": "Generated Images",
-            "description": "List of generated images. The list can be empty if images are not yet ready, there was an error during generation or image(s) already expired and were deleted"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "status",
-          "error",
-          "generated_images"
-        ],
-        "title": "AdHocTryOnOperation",
-        "description": "Result of an ad-hoc try-on operation."
-      },
-      "AdHocTryOnRequest": {
-        "properties": {
-          "uploaded_image_id": {
-            "type": "string",
-            "title": "Uploaded Image Id",
-            "description": "ID of uploaded user image"
-          },
-          "products_info": {
-            "items": {
-              "$ref": "#/components/schemas/SkuProductInfo"
-            },
-            "type": "array",
-            "maxItems": 6,
-            "minItems": 1,
-            "title": "Products Info",
-            "description": "Structured product data for each item comprising the outfit to try on. See `SkuProductInfo` for details. From 1 to 6 items are allowed at the moment."
-          },
-          "operation_priority": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/OperationPriority"
-              }
-            ],
-            "description": "Specifies whether the operation should be processed online (real-time) or offline (batch).",
-            "default": "online"
-          },
-          "try_on_type": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/TryOnType"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Virtual Try-On type: `flash` or `ultra_fidelity`. If omitted, `flash` is used. Choosing it is not available for every account setup; where it is not, a request that sets it is rejected."
-          }
-        },
-        "type": "object",
-        "required": [
-          "uploaded_image_id",
-          "products_info"
-        ],
-        "title": "AdHocTryOnRequest",
-        "description": "Request to try an outfit on a previously uploaded user image.\n\nUnlike `/sku_try_on_operations`, this operation does not require the products to be\nregistered as SKU items beforehand: the product data is passed inline and prepared on the fly."
       },
       "AiutaImage": {
         "properties": {
@@ -3329,7 +3120,7 @@
               }
             ],
             "title": "Sku Id",
-            "description": "SKU item ID. Either 'sku_id' or 'sku_ids' must be specified. If you want to make a try-on with multiple SKU items (outfit's try-on), use 'sku_ids' instead."
+            "description": "SKU item ID. Exactly one of `sku_id`, `sku_ids` or `products_info` must be specified. If you want to make a try-on with multiple SKU items (outfit's try-on), use 'sku_ids' instead."
           },
           "sku_ids": {
             "anyOf": [
@@ -3346,7 +3137,24 @@
               }
             ],
             "title": "Sku Ids",
-            "description": "List of SKU IDs. Either 'sku_id' or 'sku_ids' must be specified. This field must be used for outfit's try-on with multiple SKU items. It also can be used for a single-item try-on (you can specified just one item here). From 1 to 6 items are allowed at the moment."
+            "description": "List of SKU IDs. Exactly one of `sku_id`, `sku_ids` or `products_info` must be specified. This field must be used for outfit's try-on with multiple SKU items. It also can be used for a single-item try-on (you can specified just one item here). From 1 to 6 items are allowed at the moment."
+          },
+          "products_info": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SkuProductInfo"
+                },
+                "type": "array",
+                "maxItems": 6,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Products Info",
+            "description": "Products to try on, described inline: they do not have to be registered as SKU items beforehand. Exactly one of `sku_id`, `sku_ids` or `products_info` must be specified. The products are prepared within the operation, so it takes longer than a try-on of SKU items; products given by `uploaded_image_ids` are processed faster than those given by `image_urls`. This option must be enabled for your account. From 1 to 6 items are allowed at the moment."
           },
           "try_on_type": {
             "anyOf": [
@@ -3357,7 +3165,7 @@
                 "type": "null"
               }
             ],
-            "description": "Virtual Try-On type: `flash` (capability `try_on`) or `ultra_fidelity` (capability `try_on_ultra_fidelity`). If omitted, the type enabled for all the requested SKU items is used; it must be specified when both types are enabled for them. The chosen type must be ready for every requested SKU item."
+            "description": "Virtual Try-On type: `flash` (capability `try_on`) or `ultra_fidelity` (capability `try_on_ultra_fidelity`). If omitted, the type enabled for all the requested SKU items is used; it must be specified when both types are enabled for them. The chosen type must be ready for every requested SKU item. With `products_info`, `flash` is used if omitted."
           },
           "operation_priority": {
             "allOf": [
