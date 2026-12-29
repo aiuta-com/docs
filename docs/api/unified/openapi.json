@@ -1146,6 +1146,280 @@
         ]
       }
     },
+    "/flat_lay_extraction_operations": {
+      "post": {
+        "tags": [
+          "flat_lay"
+        ],
+        "summary": "Create a flat lay extraction operation",
+        "description": "Starts an asynchronous operation that finds the products in one photo and generates a flat lay for each.\n\nEvery product is classified into one of your categories, so set them first with `PUT /product_categories`.\n\nThe response contains an operation ID. Poll `GET /flat_lay_extraction_operations/{operation_id}` until the operation completes.",
+        "operationId": "create_flat_lay_extraction_operation_flat_lay_extraction_operations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlatLayExtractionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateOperationResponse"
+                },
+                "example": {
+                  "operation_id": "flatlay_extr_op-0a4dbf0e-6c3f-4c39-9d43-0d8f3c0c8b51"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is syntactically valid but cannot be processed (business validation failed).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service temporary unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Returned by API Gateway when API key or token is missing or invalid."
+          },
+          "403": {
+            "description": "Returned by API Gateway when access is not allowed."
+          },
+          "429": {
+            "description": "Returned by API Gateway when rate limits are exceeded."
+          },
+          "409": {
+            "description": "Product categories are not set, or flat lay extraction is not enabled for your account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Returned when the request payload is structurally invalid or contains invalid field values. The response format follows FastAPI / Pydantic defaults for scheme validation errors but may contain specific details for custom fails like not yet supported functionality."
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          }
+        ]
+      }
+    },
+    "/flat_lay_extraction_operations/{operation_id}": {
+      "get": {
+        "tags": [
+          "flat_lay"
+        ],
+        "summary": "Get a flat lay extraction operation",
+        "description": "Returns the operation status and, once it completes, the products found in the photo.\n\nThe operation is aborted if the photo shows no products.",
+        "operationId": "get_flat_lay_extraction_operation_flat_lay_extraction_operations__operation_id__get",
+        "parameters": [
+          {
+            "name": "operation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Operation ID",
+              "title": "Operation Id"
+            },
+            "description": "Operation ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlatLayExtractionOperation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is syntactically valid but cannot be processed (business validation failed).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service temporary unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Returned by API Gateway when API key or token is missing or invalid."
+          },
+          "403": {
+            "description": "Returned by API Gateway when access is not allowed."
+          },
+          "429": {
+            "description": "Returned by API Gateway when rate limits are exceeded."
+          },
+          "404": {
+            "description": "Operation not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          }
+        ]
+      }
+    },
+    "/product_categories": {
+      "get": {
+        "tags": [
+          "flat_lay"
+        ],
+        "summary": "Get product categories",
+        "description": "Returns the categories set for the API key. The list is empty if none were set.",
+        "operationId": "get_product_categories_product_categories_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductCategories"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Returned by API Gateway when API key or token is missing or invalid."
+          },
+          "403": {
+            "description": "Returned by API Gateway when access is not allowed."
+          },
+          "429": {
+            "description": "Returned by API Gateway when rate limits are exceeded."
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "flat_lay"
+        ],
+        "summary": "Set product categories",
+        "description": "Sets the categories your products are classified into. The list belongs to the API key it is set with.\n\nThe request replaces the whole list, an empty one clears it. Operations that are already created keep the list they started with.",
+        "operationId": "set_product_categories_product_categories_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductCategories"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductCategories"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Returned by API Gateway when API key or token is missing or invalid."
+          },
+          "403": {
+            "description": "Returned by API Gateway when access is not allowed."
+          },
+          "429": {
+            "description": "Returned by API Gateway when rate limits are exceeded."
+          },
+          "422": {
+            "description": "Returned when the request payload is structurally invalid or contains invalid field values. The response format follows FastAPI / Pydantic defaults for scheme validation errors but may contain specific details for custom fails like not yet supported functionality."
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          }
+        ]
+      }
+    },
     "/on_figure_operations": {
       "post": {
         "tags": [
@@ -1618,10 +1892,11 @@
           "CHILD_DETECTED",
           "INSUFFICIENT_TARGET_AREA",
           "INTERNAL_RESTRICTION",
-          "REJECTED_ON_QA"
+          "REJECTED_ON_QA",
+          "NO_PRODUCTS_DETECTED"
         ],
         "title": "AbortReason",
-        "description": "Reasons why an operation may be aborted.\n\nSome checks can be configured per client. Please contact the Aiuta team for details.\n\n- `NO_PEOPLE_DETECTED`: No person was found in the input image.\n- `TOO_MANY_PEOPLE_DETECTED`: Too many people were found in the input image.\n- `CHILD_DETECTED`: A minor was detected in the input image.\n- `INSUFFICIENT_TARGET_AREA`: The body area required for this garment is not visible enough in the input image.\n- `INTERNAL_RESTRICTION`: The generated result cannot be returned due to internal restrictions.\n- `REJECTED_ON_QA`: The generated result was rejected during quality assurance."
+        "description": "Reasons why an operation may be aborted.\n\nSome checks can be configured per client. Please contact the Aiuta team for details.\n\n- `NO_PEOPLE_DETECTED`: No person was found in the input image.\n- `TOO_MANY_PEOPLE_DETECTED`: Too many people were found in the input image.\n- `CHILD_DETECTED`: A minor was detected in the input image.\n- `INSUFFICIENT_TARGET_AREA`: The body area required for this garment is not visible enough in the input image.\n- `INTERNAL_RESTRICTION`: The generated result cannot be returned due to internal restrictions.\n- `REJECTED_ON_QA`: The generated result was rejected during quality assurance.\n- `NO_PRODUCTS_DETECTED`: No product was found in the input image."
       },
       "AiutaImage": {
         "properties": {
@@ -1849,6 +2124,119 @@
         ],
         "title": "CreateSkuItemRequest",
         "description": "Request payload for creating a new SKU item in the platform.\n\nThe client provides a stable `sku_id` that becomes the primary identifier of the SKU item in this API.\nThe SKU is created with structured `product_info` and an initial set of enabled `capabilities`.\nEnabling capabilities may trigger internal preparation.\nReadiness for each capability is reported in the resulting `SkuItem.capabilities_readiness`.\n\nNotes:\n- `sku_id` must be unique within the client account and cannot be changed after creation.\n- `internal_id` is assigned by the platform and is not provided in this request.\n- If `capabilities` is omitted, all capabilities are disabled by default.\n- If merchandising is omitted (or provided as an empty object), availability defaults to `in_stock`."
+      },
+      "FlatLayExtractionItem": {
+        "properties": {
+          "generated_image": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiutaImage"
+              }
+            ],
+            "description": "Flat lay of the product."
+          },
+          "product_info": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SkuProductInfo"
+              }
+            ],
+            "description": "Product data. `image_urls` holds the URL of the same flat lay, so the object can be passed as is where product data is accepted. `category` is one of the names set with `PUT /product_categories`; it is absent if none of them fits the product. `color` is the name of the main color of the product. The set of possible values is not fixed and can change at any time."
+          }
+        },
+        "type": "object",
+        "required": [
+          "generated_image",
+          "product_info"
+        ],
+        "title": "FlatLayExtractionItem",
+        "description": "One product found in the photo."
+      },
+      "FlatLayExtractionOperation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Operation's ID"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OperationStatus"
+              }
+            ],
+            "description": "Current status of the operation"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Error details if the operation was failed. None means that there were no errors."
+          },
+          "abort_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AbortReason"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Abort reason for operation aborted"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FlatLayExtractionItem"
+            },
+            "type": "array",
+            "title": "Items",
+            "description": "Products found in the photo, one flat lay for each. The list can be empty if the flat lays are not yet ready, no products were found, there was an error during generation or the images already expired."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "error",
+          "items"
+        ],
+        "title": "FlatLayExtractionOperation",
+        "description": "Result of a flat lay extraction operation."
+      },
+      "FlatLayExtractionRequest": {
+        "properties": {
+          "uploaded_image_id": {
+            "type": "string",
+            "title": "Uploaded Image Id",
+            "description": "ID of the uploaded photo. It may show a dressed person, an item on a hanger or several items together."
+          },
+          "generated_images_ttl_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2592000.0,
+                "minimum": 300.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated Images Ttl Seconds",
+            "description": "Number of seconds the generated images are guaranteed to be stored, counted from the moment each image is produced. Allowed range: 300-2592000 seconds. Overrides the retention period configured for your account. If omitted, the configured period is used; when there is none, the images are stored without expiration. Does not affect the uploaded photo, whose expiration is set at upload time."
+          }
+        },
+        "type": "object",
+        "required": [
+          "uploaded_image_id"
+        ],
+        "title": "FlatLayExtractionRequest",
+        "description": "Request to turn one photo into flat lays of the products in it."
       },
       "FlatLayImageType": {
         "properties": {
@@ -2524,6 +2912,33 @@
         ],
         "title": "OwnerType",
         "description": "Type of the image owner. It will be 'user' if the image was directly uploaded by the user or\nderived from a user upload (e.g., through a generation operation). Otherwise, it will be 'aiuta'.\nIn this case the image is not associated with users' personal data and does not belong to them."
+      },
+      "ProductCategories": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Categories",
+            "description": "Complete list of category names, up to 200. Names must be unique, letter case is ignored. Operation results return a name exactly as it is set here.",
+            "examples": [
+              [
+                "Dresses",
+                "Running Tights"
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "categories"
+        ],
+        "title": "ProductCategories",
+        "description": "Categories your products are classified into."
       },
       "QaMode": {
         "type": "string",
