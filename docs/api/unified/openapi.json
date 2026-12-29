@@ -1152,7 +1152,7 @@
           "flat_lay"
         ],
         "summary": "Create a flat lay extraction operation",
-        "description": "Starts an asynchronous operation that finds the products in one photo and generates a flat lay for each.\n\nEvery product is classified into one of your categories, so set them first with `PUT /product_categories`.\n\nThe response contains an operation ID. Poll `GET /flat_lay_extraction_operations/{operation_id}` until the operation completes.",
+        "description": "Starts an asynchronous operation that finds the products in one photo and generates a flat lay for each.\n\nAt most one product of each type is returned: if the photo shows two tops, the result has one of them.\n\nEvery product is classified into one of your categories, so set them first with `PUT /product_categories`.\n\nThe response contains an operation ID. Poll `GET /flat_lay_extraction_operations/{operation_id}` until the operation completes.",
         "operationId": "create_flat_lay_extraction_operation_flat_lay_extraction_operations_post",
         "requestBody": {
           "content": {
@@ -1377,7 +1377,7 @@
           "flat_lay"
         ],
         "summary": "Set product categories",
-        "description": "Sets the categories your products are classified into. The list belongs to the API key it is set with.\n\nThe request replaces the whole list, an empty one clears it. Operations that are already created keep the list they started with.",
+        "description": "Sets the categories that `POST /flat_lay_extraction_operations` classifies products into. They do not affect the `category` of your SKU items. The list belongs to the API key it is set with.\n\nThe request replaces the whole list, an empty one clears it. Operations that are already created keep the list they started with.",
         "operationId": "set_product_categories_product_categories_put",
         "requestBody": {
           "content": {
@@ -2938,7 +2938,7 @@
           "categories"
         ],
         "title": "ProductCategories",
-        "description": "Categories your products are classified into."
+        "description": "Categories that flat lay extraction classifies products into."
       },
       "QaMode": {
         "type": "string",
