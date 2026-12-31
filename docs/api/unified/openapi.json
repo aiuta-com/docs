@@ -2215,6 +2215,20 @@
             "type": "string",
             "title": "Uploaded Image Id",
             "description": "ID of the uploaded photo. It may show a dressed person, an item on a hanger or several items together."
+          },
+          "generated_images_ttl_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2592000.0,
+                "minimum": 300.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated Images Ttl Seconds",
+            "description": "Usually not needed: leave it out, and the images are kept for the period configured for your account, or without expiration if there is none. For special cases only: overrides that period for this operation, in seconds (300-2592000). Does not affect the uploaded photo, whose expiration is set at upload time."
           }
         },
         "type": "object",
@@ -2222,7 +2236,12 @@
           "uploaded_image_id"
         ],
         "title": "FlatLayExtractionRequest",
-        "description": "Request to turn one photo into flat lays of the products in it."
+        "description": "Request to turn one photo into flat lays of the products in it.",
+        "examples": [
+          {
+            "uploaded_image_id": ""
+          }
+        ]
       },
       "FlatLayImageType": {
         "properties": {
