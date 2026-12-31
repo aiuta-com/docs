@@ -2325,13 +2325,15 @@
             "default": "online"
           },
           "qa_mode": {
-            "allOf": [
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/QaMode"
+              },
+              {
+                "type": "null"
               }
             ],
-            "description": "Defines how the best result is produced. With `none`, a single image is generated and returned as is. With `auto`, several candidates are generated and the best one is selected automatically. With `human`, candidates are reviewed and the best one is selected by a human reviewer; requires `offline` operation priority.",
-            "default": "auto"
+            "description": "Defines how the best result is produced. If omitted, the mode set for your account is used, or `auto` if there is none. A mode that is not available for your account is refused. With `none`, a single image is generated and returned as is. With `auto`, several candidates are generated and the best one is selected automatically. With `human`, candidates are reviewed and the best one is selected by a human reviewer; requires `offline` operation priority."
           },
           "background_settings": {
             "allOf": [
@@ -2484,13 +2486,15 @@
             "default": "online"
           },
           "qa_mode": {
-            "allOf": [
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/QaMode"
+              },
+              {
+                "type": "null"
               }
             ],
-            "description": "Defines how the best result is produced. With `none`, a single image is generated and returned as is. With `auto`, several candidates are generated and the best one is selected automatically. With `human`, candidates are reviewed and the best one is selected by a human reviewer; requires `offline` operation priority.",
-            "default": "auto"
+            "description": "Defines how the best result is produced. If omitted, the mode set for your account is used, or `auto` if there is none. A mode that is not available for your account is refused. With `none`, a single image is generated and returned as is. With `auto`, several candidates are generated and the best one is selected automatically. With `human`, candidates are reviewed and the best one is selected by a human reviewer; requires `offline` operation priority."
           },
           "background_settings": {
             "allOf": [
