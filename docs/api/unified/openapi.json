@@ -2228,7 +2228,7 @@
               }
             ],
             "title": "Generated Images Ttl Seconds",
-            "description": "Number of seconds the generated images are guaranteed to be stored, counted from the moment each image is produced. Allowed range: 300-2592000 seconds. Overrides the retention period configured for your account. If omitted, the configured period is used; when there is none, the images are stored without expiration. Does not affect the uploaded photo, whose expiration is set at upload time."
+            "description": "Usually not needed: leave it out, and the images are kept for the period configured for your account, or without expiration if there is none. For special cases only: overrides that period for this operation, in seconds (300-2592000). Does not affect the uploaded photo, whose expiration is set at upload time."
           }
         },
         "type": "object",
@@ -2236,7 +2236,12 @@
           "uploaded_image_id"
         ],
         "title": "FlatLayExtractionRequest",
-        "description": "Request to turn one photo into flat lays of the products in it."
+        "description": "Request to turn one photo into flat lays of the products in it.",
+        "examples": [
+          {
+            "uploaded_image_id": ""
+          }
+        ]
       },
       "FlatLayImageType": {
         "properties": {
