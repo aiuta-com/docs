@@ -2215,20 +2215,6 @@
             "type": "string",
             "title": "Uploaded Image Id",
             "description": "ID of the uploaded photo. It may show a dressed person, an item on a hanger or several items together."
-          },
-          "generated_images_ttl_seconds": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "maximum": 2592000.0,
-                "minimum": 300.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Generated Images Ttl Seconds",
-            "description": "Number of seconds the generated images are guaranteed to be stored, counted from the moment each image is produced. Allowed range: 300-2592000 seconds. Overrides the retention period configured for your account. If omitted, the configured period is used; when there is none, the images are stored without expiration. Does not affect the uploaded photo, whose expiration is set at upload time."
           }
         },
         "type": "object",
